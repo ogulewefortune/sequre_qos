@@ -1,5 +1,6 @@
 """Run studies E1-E4, save raw results (with parameters and seeds), summaries, tables, and figures.
-Usage: python run_experiments.py [--duration 300] [--warmup 10] [--seeds 1 2 3] [--quick]"""
+Usage: python run_experiments.py [--duration 300] [--warmup 10] [--seeds 1 2 3 4 5 6 7 8 9 10] [--quick]
+The default sample is seeds 1..10. Pass --seeds 1 2 3 to reproduce the 3-seed class run."""
 import argparse, json, os, time
 import numpy as np, pandas as pd
 from scipy import stats
@@ -10,12 +11,15 @@ import security_demo
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--duration", type=float, default=300.0); ap.add_argument("--warmup", type=float, default=10.0)
-ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3]); ap.add_argument("--out", default="results")
+ap.add_argument("--seeds", type=int, nargs="+", default=list(range(1, 11)),
+                help="predefined RNG seeds (default 1..10; the class run used 1 2 3)")
+ap.add_argument("--out", default="results")
 ap.add_argument("--quick", action="store_true", help="30 s runs for a fast smoke test")
 a = ap.parse_args()
 if a.quick: a.duration, a.warmup = 30.0, 5.0
 os.makedirs(a.out, exist_ok=True)
 T, W = a.duration, a.warmup
+print(f"seeds {a.seeds}  duration {T:.0f}s  warmup {W:.0f}s  -> {a.out}/", flush=True)
 SCHEDS = ["fifo", "spq", "drr", "wfq"]
 t_ver = security_demo.demo(os.path.join(a.out, "security_demo.txt"))   # measured verification time (us)
 

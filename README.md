@@ -9,7 +9,8 @@ python3 -m venv .venv && source .venv/bin/activate      # optional
 pip install -r requirements.txt                          # Python 3.10+
 python -m unittest discover -s tests -v                  # 16 verification tests (about 4 s)
 python run_experiments.py --quick --out results_quick    # smoke test, 30 s runs (about 40 s)
-python run_experiments.py                                # full study: 300 s runs, seeds 1 2 3 (about 6-10 min on 1 core)
+python run_experiments.py --out results_10seeds            # full study: 300 s, seeds 1..10 (about 25-40 min)
+python run_experiments.py --seeds 1 2 3 --out results      # reproduce the 3-seed class run (about 6-10 min)
 python security_demo.py                                  # packet-level security demonstration only
 ```
 Options: `--duration`, `--warmup`, `--seeds`, `--out`. Everything is deterministic given the seeds.
@@ -36,12 +37,12 @@ Options: `--duration`, `--warmup`, `--seeds`, `--out`. Everything is determinist
 * DRR quanta 1000/2000/1500 B; WFQ weights 2/4/3 (same ratio). SPQ order voice > video > data.
 * Jain index: x_c = throughput_c / weighted max-min fair share of the class's measured offered rate (weights 2:4:3); this avoids penalising an under-subscribed class.
 * Security study: authorized sources append a 16 B HMAC tag over (source, mark, sequence, length). Attackers send video-sized packets marked voice with a forged tag. The gateway recomputes the tag; failures are reclassified to the data queue. Verification delay uses the measured host time.
-* Statistics: mean and 95% CI over 3 seeds, t distribution (t = 4.303, 2 d.o.f.).
+* Statistics: mean and 95% CI over the seeds given to `run_experiments.py`, using the t distribution with n−1 degrees of freedom. The default sample is seeds 1..10 (t ≈ 2.262, 9 d.o.f.). The class run used seeds 1, 2, and 3 (t = 4.303, 2 d.o.f.), and those tables are still in `results/`.
 
 ## Known limitations (state these in the report)
 Open-loop sources (no TCP feedback), single hop, no propagation delay or L2/IP headers, shared-key HMAC (no per-sender identity,
 replay only guarded by a sequence number), WFQ uses SCFQ virtual time (an approximation of exact GPS-based WFQ), verification time
-is a Python micro-benchmark rather than gateway hardware, and only 3 seeds.
+is a Python micro-benchmark rather than gateway hardware. The class tables use 3 seeds; re-run with the default 10 seeds before quoting tighter intervals.
 
 ## Attribution
 Written for the course project with AI assistance (Claude). Libraries: numpy, pandas, scipy, matplotlib, Python standard library.
