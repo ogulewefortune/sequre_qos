@@ -42,8 +42,14 @@ Options: `--duration`, `--warmup`, `--seeds`, `--out`. Everything is determinist
 ## Known limitations (state these in the report)
 Open-loop sources (no TCP feedback), single hop, no propagation delay or L2/IP headers, shared-key HMAC (no per-sender identity,
 replay only guarded by a sequence number), WFQ uses SCFQ virtual time (an approximation of exact GPS-based WFQ), verification time
-is a Python micro-benchmark rather than gateway hardware. The class tables use 3 seeds; re-run with the default 10 seeds before quoting tighter intervals.
+is a Python micro-benchmark rather than gateway hardware. The numbers quoted in `docs/secure_qos_ieee.tex` are the 10-seed study in `results_10seeds/` (300 s, warm-up 10 s, seeds 1–10, verification 3.70 µs). `results/` is the earlier 3-seed class run.
 
 ## Attribution
-Written for the course project with AI assistance (Claude). Libraries: numpy, pandas, scipy, matplotlib, Python standard library.
-Add your group's contribution statement here as required by the rubric.
+Written for the course project with AI assistance. Libraries: numpy, pandas, scipy, matplotlib, Python standard library.
+The rubric requires a contribution statement that all three members can stand behind. Fill this in before submission:
+
+| Member | Simulator and tests | Schedulers | Security | Experiments and figures | Report and slides |
+|---|---|---|---|---|---|
+| Name, student number |  |  |  |  |  |
+| Name, student number |  |  |  |  |  |
+| Name, student number |  |  |  |  |  |
